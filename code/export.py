@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 warnings.filterwarnings('ignore')
 O = 'out/'; E = 'export/'; os.makedirs(E, exist_ok=True)
 SELF = open(__file__).read()
-PIPE = ['prep.py', 'analyze.py', 'timecourse.py', 'content_controls.py', 'robust.py']
+PIPE = ['code/prep.py', 'code/analyze.py', 'code/timecourse.py', 'code/content_controls.py', 'code/robust.py']
 def meta(inputs, extra_code=()):
     m = [{'label': 'export.py', 'value': SELF, 'type': 'code', 'lang': 'python'},
          {'label': 'Input', 'value': inputs},
@@ -32,7 +32,7 @@ for g, sl in [('Scanner group', slice(0, 15)), ('Lab group', slice(15, 30))]:
     m = (V[sl] >= 0.5) & inc[None, :]
     s = SAC[sl][m][:, 700:1700].reshape(-1, 100, 10).sum(2).mean(0) * 100
     for i, v in enumerate(s): rows.append(dict(t_ms=-300 + i * 10 + 5, group=g, rate=v))
-dump('saccade_curve.json', rows, 'out/locked.npz, out/cuts.csv (691 included cuts)', ['prep.py'])
+dump('saccade_curve.json', rows, 'out/locked.npz, out/cuts.csv (691 included cuts)', ['code/prep.py'])
 
 # 2) dispersion curves by cut kind, -1..+6 s, 200 ms bins, group-averaged, minus -0.5..0 s baseline
 fr = np.load(O + 'disp_frames.npz')
@@ -57,7 +57,7 @@ for k, L in curves.items():
         if ok.sum() < 20: continue
         se = np.nanstd(vals[ok]) / np.sqrt(ok.sum())
         rows.append(dict(t_s=(a + 100) / 1000, kind=k, spread_change_px=np.nanmean(vals), se=se, n_cuts=int(ok.sum())))
-dump('spread_curve.json', rows, 'out/disp_frames.npz (per-frame leave-one-out gaze spread), out/cuts_plus.csv', ['timecourse.py'])
+dump('spread_curve.json', rows, 'out/disp_frames.npz (per-frame leave-one-out gaze spread), out/cuts_plus.csv', ['code/timecourse.py'])
 
 # 3) shots since arriving at a locale
 cc = json.load(open(O + 'content_controls.json'))
@@ -67,7 +67,7 @@ for pos, lab in [('1', '1st shot (arrival)'), ('2', '2nd shot'), ('3', '3rd shot
     rows.append(dict(position=lab, order=int(pos), mean_spread_px=round(cc['gradient_lvl_12_20_raw'][pos], 1),
                      adj_vs_4plus=round(adj['b'], 1) if adj else 0.0, lo=round(adj['ci'][0], 1) if adj else None, hi=round(adj['ci'][1], 1) if adj else None,
                      p=adj['p'] if adj else None, n_cuts=cc['gradient_lvl_12_20_n'][pos]))
-dump('arrival_gradient.json', rows, 'out/content_controls.json', ['content_controls.py'])
+dump('arrival_gradient.json', rows, 'out/content_controls.json', ['code/content_controls.py'])
 
 # 4) every test, pre-registered first
 R = json.load(open(O + 'results.json')); N = json.load(open(O + 'novelty.json')); RT = json.load(open(O + 'redteam.json'))
@@ -104,7 +104,7 @@ for key, lab, rid in [('segment FE + quadratic film time', 'First visit vs conti
 dump('tests.json', rows, 'out/results.json, out/content_controls.json, out/novelty.json, out/redteam.json, out/robust_bin50.json',
      PIPE + ['PREREGISTRATION.md'] if False else PIPE)
 json.dump({'rows': json.load(open(E + 'tests.json'))['rows'],
-           'meta': json.load(open(E + 'tests.json'))['meta'] + [{'label': 'PREREGISTRATION.md', 'value': open('PREREGISTRATION.md').read()}]},
+           'meta': json.load(open(E + 'tests.json'))['meta'] + [{'label': 'ANALYSIS_PLAN_2026-12-20.md', 'value': open('ANALYSIS_PLAN_2026-12-20.md').read()}]},
           open(E + 'tests.json', 'w'), ensure_ascii=False)
 
 # 5) cut counts by kind and image change per kind
@@ -113,7 +113,7 @@ sub = cuts.loc[inc_ids]
 for k, g in sub.groupby('kind'):
     rows.append(dict(kind=k, n_cuts=len(g), picture_change_bits=round(g.phash_dist.mean(), 1),
                      exterior_pct=round(100 * g.ext.mean()), dialogue_pct=round(100 * g.dialogue.mean())))
-dump('cut_kinds.json', rows, 'out/cuts_plus.csv', ['prep.py'])
+dump('cut_kinds.json', rows, 'out/cuts_plus.csv', ['code/prep.py'])
 
 # 6) gaze replay: one typical cut per kind (residual spread closest to its kind's median, next shot >= 4 s)
 res = pd.read_csv(O + 'cut_resid.csv', index_col=0)
@@ -135,8 +135,8 @@ for k_old, k in [('continuity', 'Continuity cut'), ('first visit', 'First visit 
                              x=None if not np.isfinite(x) else round(float(x), 1), y=None if not np.isfinite(y) else round(float(y), 1)))
     rc.append(dict(kind=k, cut_id=int(ci), before=f'{before.major_location}: {before.locale}', after=f'{after.major_location}: {after.locale}',
                    film_min=round(float(res.loc[ci, 'film_min']), 1), spread_resid_px=round(float(res.loc[ci, 'res']), 1)))
-dump('replay_cuts.json', rc, 'out/cut_resid.csv; each kind\'s cut whose adjusted 1.2–2.0 s spread is closest to that kind\'s median', ['prep.py'])
-dump('gaze_replay.json', rows, 'out/frames_run*.npz, out/cut_resid.csv; cut = median-residual cut of its kind', ['prep.py'])
+dump('replay_cuts.json', rc, 'out/cut_resid.csv; each kind\'s cut whose adjusted 1.2–2.0 s spread is closest to that kind\'s median', ['code/prep.py'])
+dump('gaze_replay.json', rows, 'out/frames_run*.npz, out/cut_resid.csv; cut = median-residual cut of its kind', ['code/prep.py'])
 print('stamp', datetime.now(timezone.utc).isoformat(timespec='seconds'))
 
 # 7) method facts computed from data (so prose numbers are traceable)
@@ -162,4 +162,4 @@ facts = [
     dict(fact_id='loo_max', value=round(infl['leave_one_major_out']['max'], 1), note='largest first-visit estimate when one major location is left out'),
     dict(fact_id='n_boot', value=int(json.load(open(O + 'robust_bin50.json'))['bootstrap_n']), note='viewer resamples'),
 ]
-dump('facts.json', facts, 'annotations + out/cuts_plus.csv + out/influence.json + out/robust_bin50.json', ['prep.py'])
+dump('facts.json', facts, 'annotations + out/cuts_plus.csv + out/influence.json + out/robust_bin50.json', ['code/prep.py'])
