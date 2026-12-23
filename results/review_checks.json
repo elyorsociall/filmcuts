@@ -1,0 +1,280 @@
+{
+ "early_o2_by_kind": {
+  "first": {
+   "b": 9.63,
+   "ci": [
+    -1.03,
+    20.3
+   ],
+   "p": 0.0767
+  },
+  "return": {
+   "b": -3.27,
+   "ci": [
+    -12.62,
+    6.08
+   ],
+   "p": 0.49271
+  }
+ },
+ "early_o2_by_cell": {
+  "first | new locale": {
+   "b": -2.88,
+   "ci": [
+    -20.28,
+    14.51
+   ],
+   "p": 0.7454
+  },
+  "first | new major location": {
+   "b": -3.88,
+   "ci": [
+    -17.57,
+    9.8
+   ],
+   "p": 0.57807
+  },
+  "first | new setting": {
+   "b": 35.28,
+   "ci": [
+    16.65,
+    53.92
+   ],
+   "p": 0.00021
+  },
+  "return | new locale": {
+   "b": -12.01,
+   "ci": [
+    -23.58,
+    -0.45
+   ],
+   "p": 0.04175
+  },
+  "return | new major location": {
+   "b": -2.27,
+   "ci": [
+    -17.27,
+    12.74
+   ],
+   "p": 0.76697
+  },
+  "return | new setting": {
+   "b": 5.72,
+   "ci": [
+    -24.77,
+    36.2
+   ],
+   "p": 0.71319
+  },
+  "return | time jump only": {
+   "b": 4.53,
+   "ci": [
+    -14.42,
+    23.48
+   ],
+   "p": 0.63926
+  }
+ },
+ "early_o1_by_cell": {
+  "first | new locale": {
+   "b": -0.01,
+   "ci": [
+    -0.28,
+    0.25
+   ],
+   "p": 0.92413
+  },
+  "first | new major location": {
+   "b": -0.04,
+   "ci": [
+    -0.27,
+    0.19
+   ],
+   "p": 0.72306
+  },
+  "first | new setting": {
+   "b": 0.2,
+   "ci": [
+    -0.02,
+    0.42
+   ],
+   "p": 0.07238
+  },
+  "return | new locale": {
+   "b": -0.02,
+   "ci": [
+    -0.28,
+    0.25
+   ],
+   "p": 0.89056
+  },
+  "return | new major location": {
+   "b": -0.14,
+   "ci": [
+    -0.41,
+    0.12
+   ],
+   "p": 0.29639
+  },
+  "return | new setting": {
+   "b": -0.4,
+   "ci": [
+    -0.86,
+    0.06
+   ],
+   "p": 0.09218
+  },
+  "return | time jump only": {
+   "b": 0.19,
+   "ci": [
+    -0.19,
+    0.58
+   ],
+   "p": 0.32839
+  }
+ },
+ "major_split": {
+  "major: first appearance": {
+   "b": -5.61,
+   "ci": [
+    -32.28,
+    21.05
+   ],
+   "p": 0.67995
+  },
+  "major: shown before": {
+   "b": 11.05,
+   "ci": [
+    -9.56,
+    31.67
+   ],
+   "p": 0.2934
+  }
+ },
+ "major_split_n": {
+  "continuity": 424,
+  "return | new major location": 53,
+  "first | new setting": 46,
+  "return | new locale": 43,
+  "first | new locale": 35,
+  "major: shown before": 34,
+  "return | time jump only": 22,
+  "major: first appearance": 19,
+  "return | new setting": 15
+ },
+ "kind_without_first_new_setting": {
+  "first": {
+   "b": 6.56,
+   "ci": [
+    -6.33,
+    19.44
+   ],
+   "p": 0.3186
+  },
+  "return": {
+   "b": 2.2,
+   "ci": [
+    -9.03,
+    13.42
+   ],
+   "p": 0.70141
+  }
+ },
+ "position_split_absolute": {
+  "arrival first": {
+   "b": 24.73,
+   "ci": [
+    11.03,
+    38.43
+   ],
+   "p": 0.0004
+  },
+  "arrival return": {
+   "b": 3.17,
+   "ci": [
+    -8.26,
+    14.6
+   ],
+   "p": 0.58656
+  },
+  "shot 2": {
+   "b": -7.06,
+   "ci": [
+    -20.6,
+    6.48
+   ],
+   "p": 0.30706
+  },
+  "shot 3": {
+   "b": -10.58,
+   "ci": [
+    -22.94,
+    1.77
+   ],
+   "p": 0.09326
+  }
+ },
+ "window_2_4s_by_kind": {
+  "first": {
+   "b": 22.48,
+   "ci": [
+    10.36,
+    34.61
+   ],
+   "p": 0.00028
+  },
+  "return": {
+   "b": 4.71,
+   "ci": [
+    -7.27,
+    16.7
+   ],
+   "p": 0.44089
+  }
+ },
+ "balance": {
+  "continuity": {
+   "phash_dist": 71.24,
+   "d_bright": 18.25,
+   "d_lr": 46.08,
+   "d_ud": 47.01,
+   "motion_post": 6.96,
+   "base_disp": 121.58,
+   "narrator": 0.46,
+   "dialogue": 0.52,
+   "ext": 0.67
+  },
+  "first": {
+   "phash_dist": 71.31,
+   "d_bright": 25.44,
+   "d_lr": 49.94,
+   "d_ud": 56.36,
+   "motion_post": 9.19,
+   "base_disp": 134.47,
+   "narrator": 0.59,
+   "dialogue": 0.64,
+   "ext": 0.69
+  },
+  "return": {
+   "phash_dist": 70.11,
+   "d_bright": 27.2,
+   "d_lr": 53.98,
+   "d_ud": 60.02,
+   "motion_post": 9.49,
+   "base_disp": 133.27,
+   "narrator": 0.59,
+   "dialogue": 0.57,
+   "ext": 0.74
+  }
+ },
+ "exterior_by_cell": {
+  "continuity": 0.67,
+  "first | new locale": 0.657,
+  "first | new major location": 0.604,
+  "first | new setting": 0.804,
+  "return | new locale": 0.744,
+  "return | new major location": 0.755,
+  "return | new setting": 0.933,
+  "return | time jump only": 0.545
+ }
+}

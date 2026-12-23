@@ -20,7 +20,9 @@ Python 3.11: `pip install -r requirements.txt`, then run each script from the re
 6. `redteam.py` — film time, bench removal, film halves, label-shuffle test
 7. `influence.py` — leave-one-location-out, time since previous visit
 8. `robust.py` — viewer resampling (`BIN50=1 NBOOT=2000 python robust.py`)
-9. `export.py` — figure and table data
+9. `heterogeneity.py` - first visits and returns by unit of location change, clustering, median regression (exploratory)
+10. `review_checks.py` - checks added after internal review: early window by unit of change, position split, covariate balance (exploratory)
+11. `export.py` — figure and table data
 
 `results/` holds the outputs these scripts produced; every number in the manuscript comes from them.
 The analysis plan was saved before outcomes were computed but was not publicly registered.

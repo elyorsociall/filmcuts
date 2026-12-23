@@ -1,3 +1,6 @@
 raw/
+annotations/
+out/
+export/
 __pycache__/
 *.npz
